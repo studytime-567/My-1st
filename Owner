@@ -12,3 +12,14 @@ Set up a faceless YouTube video pipeline in this folder. Use only these official
    Check node -v (if Node is missing, ask before installing Node LTS).
    Run: npx create-video@latest --skills   (blank template, project name: video)
    Then: cd video && npm install
+Make a 60-second faceless YouTube Short, 1080x1920, 30 fps.
+Topic: "Why the Titanic's lookouts had no binoculars"
+Language: Hindi
+
+1. Script: use /yt-script on the topic and pick the strongest hook. Keep it under 150 spoken words. Split it into 6-8 scenes and save them to scenes.json as [{id, text, visual_idea}].
+2. Title: use /yt-package for the title and thumbnail text. Save to package.md.
+3. Voice: activate ./voxcpm-env. For each scene run:
+   voxcpm design --text "<scene text>" --control "Deep, calm male documentary narrator, slow pace" --seed 42 --output video/public/voice/<id>.wav
+   Same seed for every scene so the voice stays the same.
+4. Video: in ./video use /remotion-best-practices. Build one composition called Short with one Sequence per scene, each as long as its wav. Dark background, big bold text, simple motion that fits visual_idea, shapes and icons drawn in code, word-by-word captions at the bottom (use /remotion-captions).
+5. Render: npx remotion render Short out/short.mp4, then open the Studio (npm run dev) so I can check it.
