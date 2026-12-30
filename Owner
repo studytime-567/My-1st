@@ -1,0 +1,16 @@
+
+
+1. youtube-agent-skill: https://github.com/Jakeschincariol/youtube-agent-skill
+   git clone it, copy skills/yt-* into ~/.claude/skills/, and copy templates/voice.md to ~/.claude/youtube/voice.md. Ask me the questions needed to fill voice.md in.
+
+2. VoxCPM2 (voice): https://github.com/OpenBMB/VoxCPM
+   It needs Python >=3.10 and <3.13. Make a venv at ./voxcpm-env and run: pip install voxcpm
+   Test it: voxcpm design --text "Testing one two three." --control "Calm male narrator, deep voice" --seed 42 --output test.wav
+   Tell me whether it ran on an NVIDIA GPU, Apple Silicon (MPS) or CPU.
+
+3. Remotion (animation): https://www.remotion.dev/docs/ai/skills
+   Check node -v (if Node is missing, ask before installing Node LTS).
+   Run: npx create-video@latest --skills   (blank template, project name: video)
+   Then: cd video && npm install
+
+When done, give me a checklist of what worked, then tell me to restart Claude Code so the new skills load.
